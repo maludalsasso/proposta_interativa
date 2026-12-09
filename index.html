@@ -11,7 +11,7 @@
   <style>
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #73fdfd;
+      background-color: #5cfcee;
       color: #0f172a;
       background-image:
         radial-gradient(circle at 10% 8%, rgba(6, 182, 212, 0.16), transparent 42%),
@@ -46,18 +46,51 @@
       border-radius: 9999px;
     }
     @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
       body {
         background: #ffffff !important;
-        color: #111827 !important;
+        color: #0f172a !important;
+      }
+      header {
+        position: static !important;
+        background: #14082b !important;
+        color: #ffffff !important;
       }
       .no-print {
         display: none !important;
       }
       .glass-card, .glass-card-active {
-        background: #f9fafb !important;
-        border: 1px solid #d1d5db !important;
-        color: #111827 !important;
+        background: #ffffff !important;
+        border: 1.5px solid #cbd5e1 !important;
+        color: #0f172a !important;
         box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .glass-card-active {
+        border-color: #7c3aed !important;
+        background: #faf5ff !important;
+      }
+      /* Força textos escuros e nítidos no PDF */
+      main h2, main h3, main h4, main strong, main input {
+        color: #0f172a !important;
+      }
+      main p, main span, main label, main div {
+        color: #334155 !important;
+      }
+      /* Mantém destaques em roxo escuro legível */
+      main .text-cyan-400, main .text-cyan-300, main .text-cyan-200 {
+        color: #6d28d9 !important;
+      }
+      main .text-emerald-300, main .text-emerald-100\/95 {
+        color: #047857 !important;
+      }
+      /* Caixinhas internas claras no PDF */
+      main [class*="bg-[#1"], main [class*="bg-[#0"], main [class*="bg-purple-950"], main [class*="bg-gradient-to-br"] {
+        background: #f8fafc !important;
+        border-color: #cbd5e1 !important;
       }
     }
   </style>
